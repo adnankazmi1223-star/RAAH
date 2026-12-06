@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAAH - Your Life, Made Easier</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#243247}
+header{background:linear-gradient(120deg,#092b49,#1769aa);color:white;text-align:center;padding:30px 15px}
+header h1{font-size:40px;margin:0;letter-spacing:3px}
+nav{background:#092b49;padding:12px;text-align:center;position:sticky;top:0;z-index:10}
+nav button{background:transparent;color:white;border:0;padding:10px;cursor:pointer}
+nav button:hover{background:#24577f;border-radius:6px}
+select{padding:8px;border-radius:5px}
+.container{max-width:1050px;margin:25px auto;padding:15px}
+.hero{background:white;padding:35px 20px;text-align:center;border-radius:14px;margin-bottom:25px}
+.hero h2{font-size:29px;color:#123b63}
+.hero p{line-height:1.7;color:#53657a}
+.search-box{width:100%;padding:15px;border:1px solid #ccd5df;border-radius:8px;margin-bottom:22px;font-size:16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card,.section{background:white;padding:24px;border-radius:12px;box-shadow:0 3px 12px #00000010}
+.card h3{color:#123b63}
+.main-btn{display:inline-block;background:#1769aa;color:white;border:0;padding:12px 18px;border-radius:7px;cursor:pointer;text-decoration:none;margin:5px 3px}
+.main-btn:hover{background:#0c4d83}
+.section{display:none;margin-top:20px}
+.section input,.section textarea{width:100%;padding:12px;margin:10px 0;border:1px solid #ccd5df;border-radius:7px;font-family:Arial}
+.section p{line-height:1.7}
+.info-card{border:1px solid #dce5ef;padding:18px;border-radius:9px;margin:15px 0}
+.info-card h3{color:#123b63}
+.info-card a{color:#1264a3;font-weight:bold}
+.note{background:#fff8e7;padding:13px;border-radius:8px;margin:15px 0;font-size:14px}
+.admin-box{background:#eef5fc;padding:16px;border-radius:9px;margin:15px 0}
+.delete-btn{background:#b42318;color:white;border:0;padding:9px 13px;border-radius:6px;cursor:pointer}
+footer{background:#092b49;color:white;text-align:center;padding:25px;margin-top:45px}
+@media(max-width:600px){
+header h1{font-size:34px}
+nav button{padding:8px 5px;font-size:12px}
+.hero h2{font-size:23px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>RAAH</h1>
+<p>Your Life, Made Easier.</p>
+<p id="profileStatus">Welcome to RAAH</p>
+</header>
+
+<nav>
+<button onclick="goHome()">Home</button>
+<button onclick="showSection('login')">Login</button>
+<button onclick="showSection('dashboard')">Dashboard</button>
+<button onclick="showSection('about')">About Us</button>
+<button onclick="showSection('contact')">Contact Us</button>
+<button onclick="showSection('admin')">Admin Panel</button>
+<select id="language" onchange="changeLanguage()">
+<option value="en">English</option>
+<option value="hi">Hindi</option>
+<option value="ur">Urdu</option>
+</select>
+</nav>
+
+<div class="container">
+
+<div class="hero" id="hero">
+<h2>Welcome to RAAH</h2>
+<p>Your simple guide to government schemes, scholarships and important documents.</p>
+<p>Find useful information in one place.</p>
+<button class="main-btn" onclick="showSection('about')">Learn More</button>
+</div>
+
+<input type="text" id="search" class="search-box"
+placeholder="Search schemes, scholarships..."
+oninput="searchCards()">
+
+<div class="cards" id="homeCards">
+<div class="card">
+<h3 class="translate-scheme">Government Schemes</h3>
+<p>Find useful government schemes and benefits.</p>
+<button class="main-btn" onclick="showSection('schemes')">Explore</button>
+</div>
+
+<div class="card">
+<h3 class="translate-scholarship">Scholarships</h3>
+<p>Discover scholarship opportunities for students.</p>
+<button class="main-btn" onclick="showSection('scholarships')">Explore</button>
+</div>
+
+<div class="card">
+<h3 class="translate-documents">Document Guide</h3>
+<p>Learn about important documents and applications.</p>
+<button class="main-btn" onclick="showSection('documents')">Explore</button>
+</div>
+
+<div class="card">
+<h3 class="translate-ai">AI Help</h3>
+<p>Get basic help with your questions.</p>
+<button class="main-btn" onclick="showSection('ai')">Ask Now</button>
+</div>
+</div>
+
+<div class="section" id="login">
+<h2>Create Your Profile</h2>
+<p>Enter your name to create a demo profile.</p>
+<input type="text" id="userName" placeholder="Enter your name">
+<button class="main-btn" onclick="createProfile()">Create Profile</button>
+<p id="loginMessage"></p>
+<small>Demo only. This is not a secure online account.</small>
+</div>
+
+<div class="section" id="dashboard">
+<h2>Your Dashboard</h2>
+<h3 id="dashboardName">Welcome!</h3>
+<p>Welcome to your RAAH dashboard.</p>
+<button class="main-btn" onclick="logout()">Logout</button>
+</div>
+
+<div class="section" id="about">
+<h2>About RAAH</h2>
+<p>RAAH is a platform designed to make useful information easier to find and understand.</p>
+<h3>Our Mission</h3>
+<p>To help people discover information about government schemes, scholarships and important documents.</p>
+<h3>Our Vision</h3>
+<p>To make information simple, accessible and easy to understand.</p>
+</div>
+
+<div class="section" id="schemes">
+<h2>Government Schemes</h2>
+<p>Explore official government scheme information.</p>
+<div class="info-card">
+<h3>myScheme – Government Scheme Finder</h3>
+<p>Search government schemes and check eligibility, benefits and application guidance.</p>
+<a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener noreferrer">Visit Official myScheme Portal ↗</a>
+</div>
+<div id="extraSchemes"></div>
+<div class="note">Always verify eligibility and application details on official government websites.</div>
+</div>
+
+<div class="section" id="scholarships">
+<h2>Scholarships</h2>
+<div class="info-card">
+<h3>National Scholarship Portal</h3>
+<p>Check scholarship announcements, eligibility and application information.</p>
+<a href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer">Visit Official NSP Portal ↗</a>
+</div>
+<div class="info-card">
+<h3>PM-USP Special Scholarship Scheme</h3>
+<p>Students from Jammu and Kashmir and Ladakh can check current scheme information and eligibility on the official portal.</p>
+<a href="https://scholarships.gov.in/" target="_blank" rel="noopener noreferrer">Check Official NSP Updates ↗</a>
+</div>
+<div id="extraScholarships"></div>
+<div class="note">Check the current academic year and official announcements before applying.</div>
+</div>
+
+<div class="section" id="documents">
+<h2>Document Guide</h2>
+<ul>
+<li>Aadhaar Card</li>
+<li>PAN Card</li>
+<li>Domicile Certificate</li>
+<li>Income Certificate</li>
+<li>Birth Certificate</li>
+<li>Ration Card</li>
+<li>Bank Account Details</li>
+<li>Educational Certificates</li>
+</ul>
+<div class="info-card">
+<h3>DigiLocker</h3>
+<p>Access eligible digital documents through the official DigiLocker service.</p>
+<a href="https://www.digilocker.gov.in/" target="_blank" rel="noopener noreferrer">Visit DigiLocker ↗</a>
+</div>
+</div>
+
+<div class="section" id="ai">
+<h2>RAAH AI Help</h2>
+<p>Write your question below:</p>
+<input type="text" id="question" placeholder="Type your question">
+<button class="main-btn" onclick="askHelp()">Submit</button>
+<p id="answer"></p>
+<small>This is a basic demo, not a real AI service yet.</small>
+</div>
+
+<div class="section" id="contact">
+<h2>Contact Us</h2>
+<p>Send your feedback or message to RAAH.</p>
+<input type="text" id="contactName" placeholder="Your Name">
+<input type="email" id="contactEmail" placeholder="Your Email">
+<input type="text" id="contactSubject" placeholder="Message Subject">
+<textarea id="contactMessage" rows="5" placeholder="Write your message..."></textarea>
+<button class="main-btn" onclick="sendFeedback()">Submit Message</button>
+<p id="contactResult"></p>
+<small>This demo form does not send messages to a server.</small>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="section" id="admin">
+<h2>RAAH Admin Panel</h2>
+<div class="note">
+This is a local demonstration panel. It is not password-protected. Do not use it for real user data or unverified information.
+</div>
+
+<div class="admin-box">
+<h3>Add Government Scheme</h3>
+<input type="text" id="schemeTitle" placeholder="Scheme name">
+<textarea id="schemeDescription" rows="3" placeholder="Scheme description"></textarea>
+<input type="url" id="schemeLink" placeholder="Official website link (https://...)">
+<button class="main-btn" onclick="addItem('scheme')">Add Scheme</button>
+</div>
+
+<div class="admin-box">
+<h3>Add Scholarship</h3>
+<input type="text" id="scholarshipTitle" placeholder="Scholarship name">
+<textarea id="scholarshipDescription" rows="3" placeholder="Scholarship description"></textarea>
+<input type="url" id="scholarshipLink" placeholder="Official website link (https://...)">
+<button class="main-btn" onclick="addItem('scholarship')">Add Scholarship</button>
+</div>
+
+<p id="adminMessage"></p>
+<h3>Added Government Schemes</h3>
+<div id="adminSchemes"></div>
+<h3>Added Scholarships</h3>
+<div id="adminScholarships"></div>
+</div>
+
+</div>
+
+<footer>
+<h2>RAAH</h2>
+<p>Your Life, Made Easier.</p>
+<p>Helping people find useful information.</p>
+<p>© 2026 RAAH. All rights reserved.</p>
+</footer>
+
+<script>
+function hideSections(){
+document.querySelectorAll(".section").forEach(s=>s.style.display="none");
+}
+
+function showSection(id){
+hideSections();
+document.getElementById("hero").style.display="none";
+document.getElementById("homeCards").style.display="none";
+document.getElementById("search").style.display="none";
+document.getElementById(id).style.display="block";
+if(id==="dashboard")updateDashboard();
+if(id==="admin")renderAdmin();
+if(id==="schemes"||id==="scholarships")renderPublicItems();
+}
+
+function goHome(){
+hideSections();
+document.getElementById("hero").style.display="block";
+document.getElementById("homeCards").style.display="grid";
+document.getElementById("search").style.display="block";
+}
+
+function searchCards(){
+let input=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll(".card").forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(input)?"block":"none";
+});
+}
+
+function createProfile(){
+let name=document.getElementById("userName").value.trim();
+if(!name){
+document.getElementById("loginMessage").innerText="Please enter your name.";
+return;
+}
+localStorage.setItem("raahUserName",name);
+document.getElementById("loginMessage").innerText="Profile created successfully!";
+updateDashboard();
+}
+
+function updateDashboard(){
+let name=localStorage.getItem("raahUserName");
+document.getElementById("dashboardName").innerText=name?"Welcome, "+name+"!":"No profile found";
+document.getElementById("profileStatus").innerText=name?"Profile: "+name:"Welcome to RAAH";
+}
+
+function logout(){
+localStorage.removeItem("raahUserName");
+document.getElementById("userName").value="";
+updateDashboard();
+showSection("login");
+document.getElementById("loginMessage").innerText="You have logged out.";
+}
+
+function askHelp(){
+let q=document.getElementById("question").value.trim();
+document.getElementById("answer").innerText=q?
+"Thank you! RAAH AI Help will be improved soon.":"Please write a question.";
+}
+
+function sendFeedback(){
+let name=document.getElementById("contactName").value.trim();
+let email=document.getElementById("contactEmail").value.trim();
+let subject=document.getElementById("contactSubject").value.trim();
+let message=document.getElementById("contactMessage").value.trim();
+
+if(!name||!email||!subject||!message){
+document.getElementById("contactResult").innerText="Please fill all fields.";
+return;
+}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+document.getElementById("contactResult").innerText="Enter a valid email address.";
+return;
+}
+document.getElementById("contactResult").innerText=
+"Thank you "+name+"! This demo does not send messages online.";
+}
+
+function getItems(type){
+try{
+return JSON.parse(localStorage.getItem("raah_"+type)||"[]");
+}catch(error){
+return [];
+}
+}
+
+function saveItems(type,items){
+localStorage.setItem("raah_"+type,JSON.stringify(items));
+}
+
+function addItem(type){
+let isScheme=type==="scheme";
+let title=document.getElementById(isScheme?"schemeTitle":"scholarshipTitle").value.trim();
+let description=document.getElementById(isScheme?"schemeDescription":"scholarshipDescription").value.trim();
+let link=document.getElementById(isScheme?"schemeLink":"scholarshipLink").value.trim();
+
+if(!title||!description||!link){
+document.getElementById("adminMessage").innerText="Please fill all fields.";
+return;
+}
+
+try{
+let url=new URL(link);
+if(url.protocol!=="https:"){
+document.getElementById("adminMessage").innerText="Please use a secure HTTPS link.";
+return;
+}
+}catch(error){
+document.getElementById("adminMessage").innerText="Please enter a valid website link.";
+return;
+}
+
+let items=getItems(type);
+items.push({title,description,link});
+saveItems(type,items);
+
+document.getElementById(isScheme?"schemeTitle":"scholarshipTitle").value="";
+document.getElementById(isScheme?"schemeDescription":"scholarshipDescription").value="";
+document.getElementById(isScheme?"schemeLink":"scholarshipLink").value="";
+document.getElementById("adminMessage").innerText="Added successfully!";
+renderAdmin();
+renderPublicItems();
+}
+
+function renderAdmin(){
+renderAdminList("scheme","adminSchemes");
+renderAdminList("scholarship","adminScholarships");
+}
+
+function renderAdminList(type,containerId){
+let container=document.getElementById(containerId);
+container.replaceChildren();
+let items=getItems(type);
+
+if(items.length===0){
+container.textContent="No items added yet.";
+return;
+}
+
+items.forEach((item,index)=>{
+let box=document.createElement("div");
+box.className="info-card";
+
+let heading=document.createElement("h3");
+heading.textContent=item.title;
+let description=document.createElement("p");
+description.textContent=item.description;
+let link=document.createElement("a");
+link.href=item.link;
+link.target="_blank";
+link.rel="noopener noreferrer";
+link.textContent="Open official link";
+let remove=document.createElement("button");
+remove.className="delete-btn";
+remove.textContent="Delete";
+remove.onclick=()=>deleteItem(type,index);
+
+box.append(heading,description,link,document.createElement("br"),remove);
+container.appendChild(box);
+});
+}
+
+function deleteItem(type,index){
+if(!confirm("Are you sure you want to delete this item?"))return;
+let items=getItems(type);
+items.splice(index,1);
+saveItems(type,items);
+renderAdmin();
+renderPublicItems();
+}
+
+function renderPublicItems(){
+renderPublicList("scheme","extraSchemes");
+renderPublicList("scholarship","extraScholarships");
+}
+
+function renderPublicList(type,containerId){
+let container=document.getElementById(containerId);
+container.replaceChildren();
+
+getItems(type).forEach(item=>{
+let box=document.createElement("div");
+box.className="info-card";
+let heading=document.createElement("h3");
+heading.textContent=item.title;
+let description=document.createElement("p");
+description.textContent=item.description;
+let link=document.createElement("a");
+link.href=item.link;
+link.target="_blank";
+link.rel="noopener noreferrer";
+link.textContent="Visit Website ↗";
+box.append(heading,description,link);
+container.appendChild(box);
+});
+}
+
+function changeLanguage(){
+let lang=document.getElementById("language").value;
+let t={
+en:["Government Schemes","Scholarships","Document Guide","AI Help","Search schemes, scholarships..."],
+hi:["सरकारी योजनाएं","छात्रवृत्तियां","दस्तावेज़ गाइड","AI सहायता","योजनाएं खोजें..."],
+ur:["سرکاری اسکیمیں","اسکالرشپس","دستاویز گائیڈ","AI مدد","اسکیمیں تلاش کریں..."]
+}[lang];
+
+document.querySelector(".translate-scheme").innerText=t[0];
+document.querySelector(".translate-scholarship").innerText=t[1];
+document.querySelector(".translate-documents").innerText=t[2];
+document.querySelector(".translate-ai").innerText=t[3];
+document.getElementById("search").placeholder=t[4];
+}
+
+updateDashboard();
+renderPublicItems();
+</script>
+</body>
+</html>
